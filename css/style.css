@@ -46,16 +46,16 @@
 	width: 125px;
 	height: 125px;
 	position: absolute;
-	top: 110px;
+	top: 121px;
 	background: transparent;
 	border-radius: 50%;
 }
 .vc-tape-wheel-left{
-	left: 109px;
+	left: 98px;
 	box-shadow: 0 0 0 70px #000;
 }
 .vc-tape-wheel-right{
-	right: 113px;
+	right: 100px;
 }
 @-webkit-keyframes rotateLeft {
 	0% { -webkit-transform: rotate(0deg) translateZ(-1px); }
