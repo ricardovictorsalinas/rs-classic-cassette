@@ -8,8 +8,7 @@
 }
 
 /* Tape elements */
-.vc-tape-wrapper{transform: scale(0.85);
-transform-origin: top center;
+.vc-tape-wrapper{
 	-webkit-perspective: 800px;	
 	-moz-perspective: 800px;
 	-o-perspective: 800px;
