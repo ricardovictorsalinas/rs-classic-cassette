@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RS CLASSIC – Cassette Player</title>
+  <meta name="description" content="RS CLASSIC – ALWAYS CLASSIC. Escuchá la radio en vivo.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/knobKnob.css">
+  <link href="https://fonts.googleapis.com/css?family=Aldrich" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'playericons';
+      src: url('css/fonts/playericons.eot');
+      src: url('css/fonts/playericons.eot?#iefix') format('embedded-opentype'),
+           url('css/fonts/playericons.woff') format('woff'),
+           url('css/fonts/playericons.ttf') format('truetype'),
+           url('css/fonts/playericons.svg#playericons') format('svg');
+      font-weight:normal; font-style:normal;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; min-height:100%; }
+    body {
+      background: transparent;
+      color:#ddd;
+      font-family: Arial, sans-serif;
+      overflow-x:hidden;
+    }
+    .rs-wrap {
+      width:100%;
+      max-width:760px;
+      margin:0 auto;
+      padding:8px 0 12px;
+      text-align:center;
+    }
+    .rs-heading {
+      font-family:Aldrich,Arial,sans-serif;
+      color:#eee;
+      font-size:clamp(15px, 3vw, 21px);
+      letter-spacing:3px;
+      text-transform:uppercase;
+      margin:4px 0 0;
+      text-shadow:0 2px 3px #000;
+    }
+    .rs-subheading {
+      font-family:Aldrich,Arial,sans-serif;
+      color:#999;
+      font-size:10px;
+      letter-spacing:3px;
+      margin:7px 0 0;
+    }
+    .vc-container { width:100%; height:500px; margin:0 auto 10px; }
+    .vc-tape { max-width:586px; }
+    .vc-tape-front span {
+      text-indent:-9999px;
+      overflow:hidden;
+    }
+    .vc-tape-side-a span:after,
+    .vc-tape-side-b span:after {
+      text-indent:0;
+      display:block;
+      position:absolute;
+      left:0; top:0;
+      width:100%;
+      color:rgba(0,0,0,.62);
+      font: bold 19px Arial,sans-serif;
+      letter-spacing:1px;
+      text-align:center;
+    }
+    .vc-tape-side-a span:after { content:"RS CLASSIC"; }
+    .vc-tape-side-b span:after { content:"ALWAYS CLASSIC"; font-size:15px; }
+    ul.vc-controls { z-index:5; }
+    .vc-volume-wrap { z-index:6; }
+    .rs-status {
+      color:#aaa;
+      font:10px Aldrich,Arial,sans-serif;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin:-2px auto 0;
+      min-height:16px;
+    }
+    .rs-status .dot {
+      display:inline-block; width:7px; height:7px; border-radius:50%;
+      background:#777; margin-right:7px; vertical-align:1px;
+    }
+    .rs-status.live .dot { background:#cf2424; box-shadow:0 0 7px #e22; }
+    .rs-credit {
+      font:9px Arial,sans-serif; color:#888; margin:12px 0 0;
+    }
+    .rs-credit a { color:#999; }
+    @media (max-width:620px) {
+      .vc-container { height:365px; }
+      .vc-tape-wrapper {
+        transform:scale(.62);
+        transform-origin:top center;
+        height:235px;
+      }
+      .vc-tape { margin-top:18px; }
+      ul.vc-controls {
+        transform:scale(.72);
+        transform-origin:top center;
+        bottom:4px;
+        margin-left:-220px;
+      }
+      .vc-volume-wrap {
+        transform:scale(.72);
+        transform-origin:bottom center;
+        margin-left:-250px;
+        bottom:0;
+      }
+    }
+    @media (max-width:390px) {
+      .vc-container { height:330px; }
+      .vc-tape-wrapper { transform:scale(.53); height:202px; }
+      ul.vc-controls { transform:scale(.62); bottom:0; }
+      .vc-volume-wrap { transform:scale(.62); margin-left:-235px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="rs-wrap">
+    <div class="rs-heading">RS CLASSIC</div>
+    <div class="rs-subheading">ALWAYS CLASSIC · RADIO EN VIVO</div>
+
+    <div id="vc-container" class="vc-container">
+      <div class="vc-tape-wrapper">
+        <div class="vc-tape">
+          <div class="vc-tape-back">
+            <div class="vc-tape-wheel vc-tape-wheel-left"><div></div></div>
+            <div class="vc-tape-wheel vc-tape-wheel-right"><div></div></div>
+          </div>
+          <div class="vc-tape-front vc-tape-side-a"><span>A</span></div>
+          <div class="vc-tape-front vc-tape-side-b"><span>B</span></div>
+        </div>
+      </div>
+      <div class="vc-loader"></div>
+    </div>
+
+    <div id="rs-status" class="rs-status"><span class="dot"></span><span id="rs-status-text">LISTO PARA REPRODUCIR</span></div>
+    <p class="rs-credit">Cassette player based on the original Codrops experiment · <a href="https://tympanus.net/codrops/2012/07/12/old-school-cassette-player-with-html5-audio/" target="_blank" rel="noopener">Codrops</a></p>
+  </main>
+
+  <audio id="rs-audio" preload="none" playsinline></audio>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/transform.js"></script>
+  <script src="js/knobKnob.jquery.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>

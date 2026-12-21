@@ -1,0 +1,9 @@
+Diseño base: Codrops – Old School Cassette Player with HTML5 Audio (2012)
+https://tympanus.net/codrops/2012/07/12/old-school-cassette-player-with-html5-audio/
+
+El código original jquery.cassette.js se distribuyó bajo licencia MIT. Esta adaptación usa el diseño y los recursos visuales originales; la lógica de audio en vivo está reescrita en js/player.js.
+
+Consultar también:
+- images/AttributionsImages.txt
+- sounds/license.txt
+- css/fonts/LICENSE.txt
